@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Queue Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="nav.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Unified Navigation (Added by nav.js) -->
+    
+    <!-- Original Navigation Bar (Hidden) -->
+    <nav class="navbar" style="display: none;">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-layer-group"></i>
+                <span>QueueFlow</span>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#booking" class="nav-link">Book Now</a>
+                <a href="#dashboard" class="nav-link">Dashboard</a>
+                <a href="#footer" class="nav-link">Contact</a>
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-background">
+            <div class="gradient-blob blob-1"></div>
+            <div class="gradient-blob blob-2"></div>
+            <div class="gradient-blob blob-3"></div>
+        </div>
+        <div class="hero-content">
+            <h1 class="hero-title">Smart Queue Management System</h1>
+            <p class="hero-subtitle">Eliminate waiting times with intelligent queue management and real-time appointment tracking</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="scrollToSection('booking'); return false;">
+                    <i class="fas fa-calendar-check"></i> Book Appointment
+                </button>
+                <button class="btn btn-secondary" onclick="scrollToSection('booking'); return false;">
+                    <i class="fas fa-ticket-alt"></i> Take Queue Token
+                </button>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-card">
+                    <h3>50K+</h3>
+                    <p>Users Served</p>
+                </div>
+                <div class="stat-card">
+                    <h3>99.9%</h3>
+                    <p>Uptime</p>
+                </div>
+                <div class="stat-card">
+                    <h3>24/7</h3>
+                    <p>Support</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <h2 class="section-title">Premium Features</h2>
+            <p class="section-subtitle">Everything you need for seamless queue management</p>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-ticket-alt"></i>
+                    </div>
+                    <h3>Digital Token System</h3>
+                    <p>Generate unique tokens instantly with QR code support for easy tracking and verification</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Live Queue Tracking</h3>
+                    <p>Real-time updates on queue status, current serving, and next in line notifications</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <h3>Smart Appointments</h3>
+                    <p>Schedule appointments with intelligent time slot management and automatic reminders</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-hourglass-end"></i>
+                    </div>
+                    <h3>Estimated Wait Time</h3>
+                    <p>AI-powered predictions show accurate waiting times based on queue analytics</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Mobile Optimized</h3>
+                    <p>Fully responsive design works seamlessly on all devices and screen sizes</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-tachometer-alt"></i>
+                    </div>
+                    <h3>Real-Time Dashboard</h3>
+                    <p>Comprehensive analytics dashboard with live metrics and performance insights</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Queue Booking Form Section -->
+    <section id="booking" class="booking">
+        <div class="container">
+            <h2 class="section-title">Book Your Appointment</h2>
+            <div class="booking-container">
+                <div class="booking-form-wrapper">
+                    <form id="bookingForm" class="booking-form">
+                        <div class="form-group">
+                            <label for="fullName">Full Name</label>
+                            <input type="text" id="fullName" placeholder="Enter your full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" placeholder="Enter your phone number" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="department">Department</label>
+                            <select id="department" required>
+                                <option value="">Select Department</option>
+                                <option value="General">General Consultation</option>
+                                <option value="Cardiology">Cardiology</option>
+                                <option value="Neurology">Neurology</option>
+                                <option value="Orthopedics">Orthopedics</option>
+                                <option value="Pediatrics">Pediatrics</option>
+                                <option value="Dermatology">Dermatology</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="appointmentDate">Appointment Date</label>
+                            <input type="date" id="appointmentDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="appointmentTime">Appointment Time</label>
+                            <select id="appointmentTime" required>
+                                <option value="">Select Time Slot</option>
+                                <option value="09:00">09:00 AM</option>
+                                <option value="09:30">09:30 AM</option>
+                                <option value="10:00">10:00 AM</option>
+                                <option value="10:30">10:30 AM</option>
+                                <option value="11:00">11:00 AM</option>
+                                <option value="02:00">02:00 PM</option>
+                                <option value="02:30">02:30 PM</option>
+                                <option value="03:00">03:00 PM</option>
+                                <option value="03:30">03:30 PM</option>
+                                <option value="04:00">04:00 PM</option>
+                            </select>
+                        </div>
+                        <div class="form-buttons">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-check-circle"></i> Book Appointment
+                            </button>
+                            <button type="button" class="btn btn-secondary" onclick="generateTokenOnly(); return false;">
+                                <i class="fas fa-random"></i> Generate Token
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                <div class="booking-info">
+                    <div class="info-card">
+                        <h3>Why Choose Us?</h3>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Zero waiting time guarantee</li>
+                            <li><i class="fas fa-check"></i> Instant confirmation</li>
+                            <li><i class="fas fa-check"></i> Real-time updates</li>
+                            <li><i class="fas fa-check"></i> 24/7 customer support</li>
+                            <li><i class="fas fa-check"></i> Secure data protection</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Queue Dashboard -->
+    <section id="dashboard" class="dashboard">
+        <div class="container">
+            <h2 class="section-title">Live Queue Dashboard</h2>
+            <div class="dashboard-grid">
+                <div class="dashboard-card current-token">
+                    <div class="card-header">
+                        <h3>Currently Serving</h3>
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                    <div class="token-display">
+                        <span class="token-number" id="currentToken">A-001</span>
+                    </div>
+                    <p class="token-info">Counter 1 • Window A</p>
+                </div>
+
+                <div class="dashboard-card next-token">
+                    <div class="card-header">
+                        <h3>Next in Line</h3>
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                    <div class="token-display">
+                        <span class="token-number" id="nextToken">A-002</span>
+                    </div>
+                    <p class="token-info">Estimated in 5 minutes</p>
+                </div>
+
+                <div class="dashboard-card waiting-people">
+                    <div class="card-header">
+                        <h3>People Waiting</h3>
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="counter-display">
+                        <span class="counter" id="waitingCount">12</span>
+                    </div>
+                    <p class="token-info">In queue</p>
+                </div>
+
+                <div class="dashboard-card avg-time">
+                    <div class="card-header">
+                        <h3>Avg. Wait Time</h3>
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="counter-display">
+                        <span class="counter" id="avgTime">8</span><span class="unit">min</span>
+                    </div>
+                    <p class="token-info">Based on today's data</p>
+                </div>
+            </div>
+
+            <div class="queue-details">
+                <h3>Department Queue Status</h3>
+                <div class="queue-list">
+                    <div class="queue-item">
+                        <div class="queue-info">
+                            <span class="dept-name">General Consultation</span>
+                            <span class="queue-count">5 waiting</span>
+                        </div>
+                        <div class="queue-bar">
+                            <div class="queue-progress" style="width: 45%"></div>
+                        </div>
+                    </div>
+                    <div class="queue-item">
+                        <div class="queue-info">
+                            <span class="dept-name">Cardiology</span>
+                            <span class="queue-count">3 waiting</span>
+                        </div>
+                        <div class="queue-bar">
+                            <div class="queue-progress" style="width: 30%"></div>
+                        </div>
+                    </div>
+                    <div class="queue-item">
+                        <div class="queue-info">
+                            <span class="dept-name">Neurology</span>
+                            <span class="queue-count">7 waiting</span>
+                        </div>
+                        <div class="queue-bar">
+                            <div class="queue-progress" style="width: 65%"></div>
+                        </div>
+                    </div>
+                    <div class="queue-item">
+                        <div class="queue-info">
+                            <span class="dept-name">Orthopedics</span>
+                            <span class="queue-count">2 waiting</span>
+                        </div>
+                        <div class="queue-bar">
+                            <div class="queue-progress" style="width: 20%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="statistics">
+        <div class="container">
+            <h2 class="section-title">Today's Statistics</h2>
+            <p class="section-subtitle">Real-time performance metrics</p>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">48</div>
+                    <div class="stat-label">Total Appointments</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">35</div>
+                    <div class="stat-label">Completed Tokens</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">12</div>
+                    <div class="stat-label">Active Queue</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">8</div>
+                    <div class="stat-label">Avg Wait Time (min)</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>QueueFlow</h4>
+                    <p>Smart queue management for modern organizations</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#booking">Book Now</a></li>
+                        <li><a href="#dashboard">Dashboard</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                        <li><i class="fas fa-envelope"></i> support@queueflow.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Tech Street, City</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Newsletter</h4>
+                    <div class="newsletter">
+                        <input type="email" placeholder="Enter your email">
+                        <button class="btn btn-primary">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 QueueFlow. All rights reserved. | Privacy Policy | Terms of Service</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Success Popup -->
+    <div id="successPopup" class="popup">
+        <div class="popup-content">
+            <div class="popup-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h3>Success!</h3>
+            <p id="popupMessage">Your appointment has been booked successfully</p>
+            <div class="popup-details" id="popupDetails"></div>
+            <button class="btn btn-primary" onclick="closePopup()">Close</button>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="nav.js"></script>
+    <script src="shared-data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
